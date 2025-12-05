@@ -10,10 +10,10 @@ const UPDATES = [
   {
     version: '2.5.0',
     date: 'اليوم',
-    title: 'تحديث الوسائط المتكامل',
+    title: 'تحديث الوسائط المتكاملة',
     items: [
       { icon: <Video size={14} />, text: 'إضافة مولد الفيديو (Veo Model) بدقة عالية.' },
-      { icon: <Mic size={14} />, text: 'ميزة تحويل الصوت إلى نص (Voice Typing).' },
+      { icon: <Mic size={14} />, text: 'ميزة تحويل الصوت إلى نص (الكتابة بالصوت).' },
       { icon: <Video size={14} />, text: 'دعم تحليل محتوى الفيديو المرفق.' }
     ]
   },
@@ -22,9 +22,9 @@ const UPDATES = [
     date: 'أمس',
     title: 'المكتبة الذكية',
     items: [
-      { icon: <Layout size={14} />, text: 'إضافة مكتبة القوالب الجاهزة (Templates).' },
-      { icon: <Code size={14} />, text: 'إضافة مكتبة المقتطفات البرمجية (Snippets).' },
-      { icon: <Sparkles size={14} />, text: 'تحسين وضع التفكير العميق (Thinking Mode).' }
+      { icon: <Layout size={14} />, text: 'إضافة مكتبة القوالب الجاهزة (قوالب).' },
+      { icon: <Code size={14} />, text: 'إضافة مكتبة المقتطفات البرمجية (مقتطفات).' },
+      { icon: <Sparkles size={14} />, text: 'تحسين وضع التفكير العميق (وضع التفكير).' }
     ]
   },
   {
@@ -32,7 +32,7 @@ const UPDATES = [
     date: 'الاسبوع الماضي',
     title: 'إعادة التصميم الكلية',
     items: [
-      { icon: <Sparkles size={14} />, text: 'واجهة مستخدم جديدة كلياً.' },
+      { icon: <Sparkles size={14} />, text: 'واجهة مستخدم جديدة كليًا.' },
       { icon: <Code size={14} />, text: 'دعم مخططات Mermaid.js.' },
       { icon: <Layout size={14} />, text: 'تحسين لوحة المعاينة ودعم أجهزة متعددة.' }
     ]

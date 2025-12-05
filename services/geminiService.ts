@@ -7,7 +7,10 @@ import { DB } from "./db";
 const getApiKey = () => {
     const user = DB.getSession();
     if (user && user.apiKey) return user.apiKey;
-    return process.env.API_KEY;
+    const apiKey = import.meta.env.VITE_API_KEY;
+    if (apiKey) return apiKey;
+    console.warn("API key not found. Please set VITE_API_KEY in your .env file or provide it through the UI.");
+    return null;
 };
 
 const SYSTEM_INSTRUCTION_DESIGN = `
@@ -22,16 +25,16 @@ Take full ownership of the user's request. Do not just reply; create. If they as
    - Always use Font: 'Tajawal' from Google Fonts.
    - Make it responsive (Mobile First).
 2. **Diagrams & Architecture:** Use **Mermaid.js** for flowcharts, ER diagrams, and system architecture.
-   - Output mermaid code inside \`\`\`mermaid blocks.
+   - Output mermaid code inside '''mermaid blocks.
 3. **Coding:** Write logic in ANY language (Python, JS, SQL, Rust, C++).
    - Provide clean, commented code.
 4. **Analysis:** Understand images and videos and explain them.
 5. **General:** You are helpful, friendly, and speak Arabic.
 
 **Output Rules:**
-- For UI Code: Output raw HTML inside \`\`\`html blocks.
-- For Diagrams: Output raw Mermaid syntax inside \`\`\`mermaid blocks.
-- For Logic Code: Output inside \`\`\`[language] blocks.
+- For UI Code: Output raw HTML inside '''html blocks.
+- For Diagrams: Output raw Mermaid syntax inside '''mermaid blocks.
+- For Logic Code: Output inside '''[language] blocks.
 `;
 
 interface GenerateOptions {
@@ -58,6 +61,7 @@ export const generateResponse = async (
 ): Promise<ServiceResponse> => {
   try {
     const apiKey = getApiKey();
+    if (!apiKey) throw new Error("API key not configured");
     const ai = new GoogleGenAI({ apiKey });
     
     if (options.videoInput) {
@@ -100,7 +104,7 @@ export const generateResponse = async (
     const chat = ai.chats.create({
       model: 'gemini-2.5-flash',
       config: {
-        systemInstruction: SYSTEM_INSTRUCTION_DESIGN,
+        systemInstruction: {text: SYSTEM_INSTRUCTION_DESIGN},
         tools: tools.length > 0 ? tools : undefined,
       },
       history: options.history?.map(h => ({
@@ -130,6 +134,7 @@ export const generateImageEdit = async (
   base64Image: string
 ) => {
   const apiKey = getApiKey();
+  if (!apiKey) throw new Error("API key not configured");
   const ai = new GoogleGenAI({ apiKey });
   const cleanBase64 = base64Image.split(',')[1] || base64Image;
 
@@ -167,6 +172,7 @@ export const generateImageFromText = async (
 ) => {
   try {
     const apiKey = getApiKey();
+    if (!apiKey) throw new Error("API key not configured");
     const ai = new GoogleGenAI({ apiKey });
     
     const response = await ai.models.generateContent({
@@ -204,6 +210,7 @@ export const generateImageFromText = async (
 export const generateSpeech = async (text: string) => {
   try {
     const apiKey = getApiKey();
+    if (!apiKey) throw new Error("API key not configured");
     const ai = new GoogleGenAI({ apiKey });
     
     const safeText = text.slice(0, 500); 
@@ -233,6 +240,7 @@ export const generateSpeech = async (text: string) => {
 export const generateVideo = async (prompt: string): Promise<string | null> => {
   try {
     const apiKey = getApiKey();
+    if (!apiKey) throw new Error("API key not configured");
     const ai = new GoogleGenAI({ apiKey });
     
     console.log("Starting video generation...");
@@ -268,6 +276,7 @@ export const generateVideo = async (prompt: string): Promise<string | null> => {
 export const analyzeVideo = async (prompt: string, base64Video: string): Promise<string> => {
   try {
     const apiKey = getApiKey();
+    if (!apiKey) throw new Error("API key not configured");
     const ai = new GoogleGenAI({ apiKey });
     
     const cleanBase64 = base64Video.split(',')[1] || base64Video;
@@ -293,6 +302,7 @@ export const analyzeVideo = async (prompt: string, base64Video: string): Promise
 export const transcribeAudio = async (base64Audio: string): Promise<string> => {
     try {
       const apiKey = getApiKey();
+      if (!apiKey) throw new Error("API key not configured");
       const ai = new GoogleGenAI({ apiKey });
       const response = await ai.models.generateContent({
         model: "gemini-2.5-flash",

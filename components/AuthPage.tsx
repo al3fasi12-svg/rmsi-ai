@@ -53,8 +53,8 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onLogin }) => {
           <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-tr from-indigo-600 to-purple-600 rounded-2xl shadow-lg shadow-indigo-500/30 mb-4">
             <Sparkles className="text-white w-8 h-8" />
           </div>
-          <h1 className="text-3xl font-bold text-white tracking-tight">RMSI</h1>
-          <p className="text-gray-400 mt-2 text-sm">منصة التصميم والذكاء الاصطناعي المتكاملة</p>
+          <h1 className="text-3xl font-bold text-white tracking-tight">المصمم</h1>
+          <p className="text-gray-400 mt-2 text-sm">منصتك للتصميم والذكاء الاصطناعي</p>
         </div>
 
         {/* Form */}
@@ -138,7 +138,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onLogin }) => {
         </div>
 
         <div className="mt-8 pt-6 border-t border-gray-800 text-center">
-             <p className="text-[10px] text-gray-600">RMSI AI Studio © {new Date().getFullYear()}</p>
+             <p className="text-[10px] text-gray-600">المصمم | Al-Musammim © {new Date().getFullYear()}</p>
         </div>
 
       </div>
