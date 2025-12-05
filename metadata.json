@@ -1,0 +1,8 @@
+{
+  "name": "RMSI AI",
+  "description": "RMSI: The Intelligent AI Design Studio. Generate UI, Code, and Architecture diagrams instantly.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ]
+}
