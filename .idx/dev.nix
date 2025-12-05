@@ -10,7 +10,7 @@
       web = {
         command = [ "npm" "run" "dev" "--" "--port" "$PORT" "--host" "0.0.0.0" ];
         manager = "web";
-        env = { VITE_API_KEY = "YOUR_API_KEY_HERE"; };
+        env = { VITE_API_KEY = "AIzaSyB9RGlebntJvkO09fq6i3sJo-suCiPzlzM"; };
       };
     };
   };
